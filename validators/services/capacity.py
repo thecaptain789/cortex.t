@@ -1,5 +1,4 @@
 import asyncio
-from copy import deepcopy
 from typing import List
 
 from cortext.protocol import Bandwidth
@@ -11,8 +10,6 @@ class CapacityService:
         self.metagraph = metagraph
         self.dendrite: bt.dendrite = dendrite
         self.timeout = 30
-        self.uid_to_capacity = {}
-        self.remain_uid_to_capacity = {}
 
     async def query_capacity_to_miners(self, available_uids):
         capacity_query_tasks = []
@@ -35,7 +32,6 @@ class CapacityService:
                 cap = self.validate_capacity(resp.bandwidth_rpm)
                 if cap:
                     uid_to_capacity[int(uid)] = cap
-        self.uid_to_capacity = deepcopy(uid_to_capacity)
         return uid_to_capacity
 
     def validate_capacity(self, bandwidth):
